@@ -1,3 +1,4 @@
+import {describeListFailure} from "./bridge-diagnostics.js";
 import {getLanguage,validateSnapshot,locateWorkspace} from "./workspace-adapter.js";
 import {loadTheme,saveTheme} from "./preferences.js";
 const $=id=>document.getElementById(id);
@@ -15,7 +16,7 @@ function render(){
  for(const [i,option] of [...$("theme").options].entries())option.textContent=words[lang].themes[i];
  for(const id of ["settingsLabel","themeLabel","newLabel","newDetail","baseLabel","baseDetail","existingLabel","existingDetail","refresh","errorSummary"])$(id).textContent=t(id);
  $("base").disabled=busy||!source;$("refresh").disabled=busy||loading||!source;
- $("listStatus").textContent=loading?t("loading"):error?t("bridge")+" ("+error+")":data?.workspaces.length===0?t("empty"):"";
+ $("listStatus").textContent=loading?t("loading"):error?describeListFailure(error,lang):data?.workspaces.length===0?t("empty"):"";
  $("items").replaceChildren();
  for(const w of data?.workspaces||[]){
    let plan;try{plan=locateWorkspace(data,w.id);}catch(_){}
